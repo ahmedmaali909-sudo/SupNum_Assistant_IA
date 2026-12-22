@@ -1,0 +1,2 @@
+"""Future schemas: chat responsibility."""
+

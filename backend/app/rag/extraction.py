@@ -1,0 +1,2 @@
+"""Future rag: extraction responsibility."""
+

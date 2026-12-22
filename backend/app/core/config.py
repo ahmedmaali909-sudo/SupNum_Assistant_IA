@@ -1,0 +1,2 @@
+"""Future core: config responsibility."""
+

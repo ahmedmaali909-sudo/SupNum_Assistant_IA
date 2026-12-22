@@ -1,0 +1,2 @@
+"""Future rag: pipeline responsibility."""
+
