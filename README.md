@@ -33,6 +33,17 @@ Ce dépôt contient uniquement un squelette fonctionnel, sans chatbot, RAG, auth
 
 Le dossier préexistant SupNum_Assistant_IA est conservé sans modification.
 
+### Team responsibilities
+
+| Member | Responsibility |
+| --- | --- |
+| Siham | Chatbot UI |
+| Mariem | Administration UI |
+| Yehdihe | Authentication UI |
+| Fatima | Landing Page |
+| Mohamed | Report and presentation |
+| Khabouze | Document collection, preparation and test questions |
+
 ## Frontend
 
 Prérequis : Node.js 20.9 ou supérieur et npm.
