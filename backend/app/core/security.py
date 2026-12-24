@@ -1,2 +1,0 @@
-"""Future core: security responsibility."""
-
