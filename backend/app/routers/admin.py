@@ -1,2 +1,0 @@
-"""Future routers: admin responsibility."""
-
