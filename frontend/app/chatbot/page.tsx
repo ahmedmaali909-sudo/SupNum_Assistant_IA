@@ -1,4 +1,7 @@
-export default function Page() {
-  return <h1>Chatbot</h1>;
-}
+﻿import { requireServerUser } from "@/lib/auth/server";
+import ChatbotClient from "@/components/chatbot/ChatbotClient";
 
+export default async function ChatbotPage() {
+  await requireServerUser();
+  return <ChatbotClient />;
+}
