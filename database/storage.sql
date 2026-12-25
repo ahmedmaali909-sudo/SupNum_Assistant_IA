@@ -1,0 +1,47 @@
+BEGIN;
+
+-- 1. Admin can read documents
+CREATE POLICY "documents_admin_select"
+ON storage.objects
+FOR SELECT
+TO authenticated
+USING (
+    bucket_id = 'documents'
+    AND (SELECT private.is_admin())
+);
+
+-- 2. Admin can upload documents
+CREATE POLICY "documents_admin_insert"
+ON storage.objects
+FOR INSERT
+TO authenticated
+WITH CHECK (
+    bucket_id = 'documents'
+    AND (SELECT private.is_admin())
+);
+
+-- 3. Admin can update documents
+CREATE POLICY "documents_admin_update"
+ON storage.objects
+FOR UPDATE
+TO authenticated
+USING (
+    bucket_id = 'documents'
+    AND (SELECT private.is_admin())
+)
+WITH CHECK (
+    bucket_id = 'documents'
+    AND (SELECT private.is_admin())
+);
+
+-- 4. Admin can delete documents
+CREATE POLICY "documents_admin_delete"
+ON storage.objects
+FOR DELETE
+TO authenticated
+USING (
+    bucket_id = 'documents'
+    AND (SELECT private.is_admin())
+);
+
+COMMIT;
