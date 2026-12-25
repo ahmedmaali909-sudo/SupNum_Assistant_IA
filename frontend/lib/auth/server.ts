@@ -60,9 +60,12 @@ export async function requireServerUser(redirectTo = "/auth/login"): Promise<Ser
 }
 
 // À utiliser dans une page d'administration : exige le rôle administrateur.
-export async function requireServerAdmin(redirectTo = "/auth/login"): Promise<Profile> {
+export async function requireServerAdmin(
+  redirectTo = "/auth/login",
+  forbiddenRedirectTo = "/",
+): Promise<Profile> {
   const profile = await getServerProfile();
   if (!profile) redirect(redirectTo);
-  if (profile.role !== "admin") redirect("/");
+  if (profile.role !== "admin") redirect(forbiddenRedirectTo);
   return profile;
 }
