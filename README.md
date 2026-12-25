@@ -6,7 +6,7 @@ Ce dépôt contient uniquement un squelette fonctionnel, sans chatbot, RAG, auth
 ## Technologies
 
 - Frontend : Next.js App Router, TypeScript, Tailwind CSS, ESLint et npm.
-- Backend : Python, FastAPI et Uvicorn.
+- Backend : Routes Next.js App Router, TypeScript et Server Components/Route Handlers.
 - Intégrations futures (non installées) : Supabase PostgreSQL, Authentication, Google OAuth, Storage, pgvector, Gemini API, Sentence Transformers et architecture RAG.
 
 ## Structure et responsabilités
@@ -20,18 +20,24 @@ Ce dépôt contient uniquement un squelette fonctionnel, sans chatbot, RAG, auth
 | frontend/lib | Développeur intégration ; API et Supabase |
 | frontend/types | Types TypeScript partagés |
 | frontend/public | Ressources publiques |
-| backend | Développeur backend et IA |
-| backend/app/routers | Routes futures |
-| backend/app/services | Services externes futurs |
-| backend/app/rag | Extraction, découpage, embeddings, recherche, prompts et pipeline futurs |
-| backend/app/schemas | Schémas de données futurs |
-| backend/app/core | Configuration et sécurité futures |
-| backend/tests | Tests futurs |
+| frontend/src/backend | Logique backend TypeScript partagée |
+| frontend/app/api | Route Handlers Next.js |
 | database | Développeur base de données ; tables, fonctions et politiques futures |
 | documents | Documents privés : reglement, cours, stages et planning |
 | docs | Développeur documentation |
 
 Le dossier préexistant SupNum_Assistant_IA est conservé sans modification.
+
+### Team responsibilities
+
+| Member | Responsibility |
+| --- | --- |
+| Siham | Chatbot UI |
+| Mariem | Administration UI |
+| Yehdihe | Authentication UI |
+| Fatima | Landing Page |
+| Mohamed | Report and presentation |
+| Khabouze | Document collection, preparation and test questions |
 
 ## Frontend
 
@@ -57,24 +63,13 @@ Pages : /, /chatbot, /admin, /admin/documents, /admin/users, /auth/login,
 
 ## Backend
 
-Prérequis : Python 3.10 ou supérieur. Depuis la racine :
+Depuis `frontend`, démarrer le serveur Next.js unique :
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-cd backend
-pip install -r requirements.txt
-Copy-Item .env.example .env
-uvicorn app.main:app --reload
+npm run dev
 ```
 
-Si l’activation PowerShell est bloquée, utiliser directement
-`..\.venv\Scripts\python.exe -m pip install -r requirements.txt` puis
-`..\.venv\Scripts\python.exe -m uvicorn app.main:app --reload`.
-
-Sur macOS/Linux : `source .venv/bin/activate` et `cp` à la place de `Copy-Item`.
-API : http://localhost:8000 ; GET / renvoie
-`{"message":"SupNum AI API is running"}` et GET /health renvoie `{"status":"ok"}`.
+API : http://localhost:3000/api ; GET /api/health renvoie `{"status":"ok"}`.
 
 ## Environnement
 

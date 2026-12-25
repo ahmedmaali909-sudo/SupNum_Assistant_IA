@@ -1,2 +1,0 @@
-"""Future services: storage responsibility."""
-

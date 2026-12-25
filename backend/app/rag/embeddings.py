@@ -1,2 +1,0 @@
-"""Future rag: embeddings responsibility."""
-
